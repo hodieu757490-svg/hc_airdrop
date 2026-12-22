@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Hòm Thính</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body>
+    <!-- Interlocking Chevron Esports Airdrop + 4-Team HUD -->
+    <div class="con airdrop-hud-wrap" style="display: none;">
+        <!-- Giữ container ẩn để tương thích bộ đếm ngược cũ -->
+        <div class="airdorplist" style="display: none;"></div>
+
+        <div class="esports-hud">
+            <!-- Cánh trái: Đội 1 (Đỏ) & Đội 2 (Xanh Dương) -->
+            <div class="hud-wing hud-wing-left" style="display: none;">
+                <div class="team-card team-1" id="team-card-1" data-team="1">
+                    <div class="team-card-inner">
+                        <div class="team-mine-badge" style="display: none;">BẠN</div>
+                        <div class="team-count-badge">
+                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+                            <span class="team-count-num" id="team-count-1">0</span>
+                        </div>
+                        <div class="team-crate-stage">
+                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
+                        </div>
+                        <div class="team-label-row">
+                            <span class="slashes">\\\</span>
+                            <span class="team-label-text" id="team-name-1">ĐỘI TRẮNG</span>
+                            <span class="slashes">///</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card team-2" id="team-card-2" data-team="2">
+                    <div class="team-card-inner">
+                        <div class="team-mine-badge" style="display: none;">BẠN</div>
+                        <div class="team-count-badge">
+                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+                            <span class="team-count-num" id="team-count-2">0</span>
+                        </div>
+                        <div class="team-crate-stage">
+                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
+                        </div>
+                        <div class="team-label-row">
+                            <span class="slashes">\\\</span>
+                            <span class="team-label-text" id="team-name-2">ĐỘI HỒNG</span>
+                            <span class="slashes">///</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khiên trung tâm AIRDROP giống ảnh mẫu (vương miện trên + tinh thể dưới + tia sét 2 bên) -->
+            <div class="hud-center-shield" id="hud-center-shield">
+                <svg class="shield-frame-svg" viewBox="0 0 260 124" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="shieldBorderGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#1d4ed8"/>
+                            <stop offset="100%" stop-color="#38bdf8"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Khung ngoài chính -->
+                    <path class="shield-outer-path" d="M 24 14 L 84 14 L 96 4 L 164 4 L 176 14 L 236 14 L 248 26 L 248 96 L 236 108 L 168 108 L 154 120 L 106 120 L 92 108 L 24 108 L 12 96 L 12 26 Z" fill="rgba(5, 16, 40, 0.94)" stroke="url(#shieldBorderGrad)" stroke-width="2.5"/>
+                    <!-- Đường viền mảnh bên trong -->
+                    <path class="shield-inner-path" d="M 28 20 L 86 20 L 98 10 L 162 10 L 174 20 L 232 20 L 242 30 L 242 92 L 232 102 L 166 102 L 152 114 L 108 114 L 94 102 L 28 102 L 18 92 L 18 30 Z" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2"/>
+                    <!-- Thanh sáng vương miện trên -->
+                    <polygon class="shield-crown-bar" points="104,7 156,7 150,13 110,13" fill="#38bdf8"/>
+                    <!-- Tinh thể phát sáng đáy -->
+                    <polygon class="shield-gem-bar" points="116,108 144,108 150,113 144,118 116,118 110,113" fill="#38bdf8"/>
+                </svg>
+
+                <!-- Tia sét điện 2 bên khiên -->
+                <svg class="shield-bolt bolt-left" viewBox="0 0 40 80" aria-hidden="true">
+                    <path d="M 4 6 L 20 34 L 12 36 L 34 74 L 14 44 L 22 42 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+                </svg>
+                <svg class="shield-bolt bolt-right" viewBox="0 0 40 80" aria-hidden="true">
+                    <path d="M 36 6 L 20 34 L 28 36 L 6 74 L 26 44 L 18 42 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+                </svg>
+
+                <!-- 4 góc corner-triangle.png -->
+                <img src="assets/img/corner-triangle.png" class="hud-corner tl" alt="">
+                <img src="assets/img/corner-triangle.png" class="hud-corner tr" alt="">
+                <img src="assets/img/corner-triangle.png" class="hud-corner bl" alt="">
+                <img src="assets/img/corner-triangle.png" class="hud-corner br" alt="">
+
+                <div class="shield-content">
+                    <div class="shield-title">HÒM THÍNH</div>
+                    <div class="shield-sub-row">
+                        <span class="shield-line"></span>
+                        <span class="shield-sub" id="hud-center-sub">BẮT ĐẦU SAU</span>
+                        <span class="shield-line"></span>
+                    </div>
+                    <div class="shield-timer" id="hud-center-timer">05:00</div>
+                </div>
+            </div>
+
+            <!-- Cánh phải: Đội 3 (Xanh Lá) & Đội 4 (Vàng) -->
+            <div class="hud-wing hud-wing-right" style="display: none;">
+                <div class="team-card team-3" id="team-card-3" data-team="3">
+                    <div class="team-card-inner">
+                        <div class="team-mine-badge" style="display: none;">BẠN</div>
+                        <div class="team-count-badge">
+                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+                            <span class="team-count-num" id="team-count-3">0</span>
+                        </div>
+                        <div class="team-crate-stage">
+                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
+                        </div>
+                        <div class="team-label-row">
+                            <span class="slashes">\\\</span>
+                            <span class="team-label-text" id="team-name-3">ĐỘI ĐEN</span>
+                            <span class="slashes">///</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card team-4" id="team-card-4" data-team="4">
+                    <div class="team-card-inner">
+                        <div class="team-mine-badge" style="display: none;">BẠN</div>
+                        <div class="team-count-badge">
+                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+                            <span class="team-count-num" id="team-count-4">0</span>
+                        </div>
+                        <div class="team-crate-stage">
+                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
+                        </div>
+                        <div class="team-label-row">
+                            <span class="slashes">\\\</span>
+                            <span class="team-label-text" id="team-name-4">ĐỘI XANH DƯƠNG</span>
+                            <span class="slashes">///</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-btn hud-hint-bar">
+            <span class="hint-group"><kbd class="hud-key">O</kbd> THAM GIA</span>
+            <span class="hint-sep"></span>
+            <span class="hint-group"><kbd class="hud-key">V</kbd> ẨN / HIỆN</span>
+        </div>
+    </div>
+
+    <div class="con2" style="display: none;">
+        <div class="con2-w">
+            <div class="close-btn" onclick="Close()"></div>
+            <div class="header">
+                <div class="title">DANH SÁCH SỰ KIỆN HÒM THÍNH</div>
+                <div class="name">BẢNG ĐIỀU KHIỂN HÒM THÍNH</div>
+            </div>
+            <div class="adminbtn" style="opacity:0;" onclick="openAdmin()">
+                <div class="adminicon"></div>
+                <div class="admintext">QUẢN LÝ ADMIN</div>
+            </div>
+            <div class="warp-list">
+                <div class="warp active">
+                    <div class="warp-warp">
+                        <div class="warp-img"></div>
+                        <div class="warp-detail">
+                            <div class="warp-title">HÒM THÍNH NGƯỜI DÂN</div>
+                            <div class="warp-text">Sẽ bắt đầu sau <span class="time-w"
+                                    style="color: #47bbe6;">10:00</span></div>
+                            <div class="warp-time">
+                                <div class="warp-time-detail">Chỉ dành cho người dân tham gia</div>
+                                <div class="time-list"><span>10:00</span></div>
+                                <div class="time-next"></div>
+                            </div>
+                        </div>
+                        <div class="warp-btn"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-warp" style="display: none;">
+                <div class="detail-warp-title">HÒM THÍNH</div>
+                <div class="detail-warp-name">N G Ư Ờ I D Â N</div>
+                <div class="detail-warp-box">
+                    <div class="detail-warp-box-title">
+                        Sẽ bắt đầu sau <span class="time-d" style="color: #47bbe6;">1:00</span>
+                    </div>
+                    <div class="detail-warp-box-img"></div>
+                </div>
+                <div class="detail-warp-box-player">
+                    <span>Người tham gia: 0/100</span>
+                </div>
+                <div class="detail-warp-box-items">
+                    <div class="box-item">
+                        <div class="box-amount">x1</div>
+                        <div class="box-name">Vật phẩm</div>
+                    </div>
+                </div>
+                <div class="btn-w"><span>DỊCH CHUYỂN</span></div>
+                <div class="btn-w-d">NHẤN ĐỂ ĐẾN KHU VỰC HÒM THÍNH</div>
+            </div>
+
+            <div class="admincon" style="display: none;">
+                <div class="menager">
+                    <div class="controls">
+                        <div class="custom-dropdown">
+                            <div class="dropdown-selected">Chọn hòm thính</div>
+                            <div class="dropdown-icon"></div>
+                            <div class="dropdown-options"></div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <label class="checkbox">
+                                <input type="checkbox" id="check1" onchange="handleChange1(event)" />
+                                <span class="custom-checkbox"></span>
+                                <span class="label-text">Thả theo tọa độ đã cài đặt</span>
+                            </label>
+                            <label class="checkbox">
+                                <input type="checkbox" id="check2" onchange="handleChange2(event)" />
+                                <span class="custom-checkbox"></span>
+                                <span class="label-text">Thả tại vị trí đang đứng</span>
+                            </label>
+                        </div>
+
+                        <div class="action-button" onclick="add()">
+                            <button class="add-button">
+                                <span class="plus-icon">+</span>
+                                <span class="hover-text">Thêm hòm thính</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="airdorpall"></div>
+                    <div class="admin-time">Thời gian: 00:00:00</div>
+                    <div class="admin-cm" onclick="action()"><span>Xác nhận</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video chờ trước khi chia 4 đội -->
+    <div class="lobby-video-overlay" id="lobby-video-overlay" style="display: none;">
+        <video id="lobby-bg-video" src="assets/img/bg.webm" loop playsinline preload="auto"></video>
+        <div class="lobby-video-dim"></div>
+        <div class="lobby-video-content">
+            <div class="lobby-video-badge">SỰ KIỆN HÒM THÍNH 4 ĐỘI</div>
+            <div class="lobby-video-title">ĐANG CHỜ BẮT ĐẦU...</div>
+            <div class="lobby-video-sub"></div>
+            <div class="lobby-video-timer" id="lobby-video-timer">--:--</div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="assets/js/jquery.js"></script>
+    <script type="text/javascript" src="assets/js/index.js"></script>
+</body>
+
+</html>
