@@ -24,7 +24,7 @@ _G.Gang3 = {
 
             marker_color = { r = 125, g = 125, b = 255, a = 100 }, -- Màu sắc vòng khu vực hòm thính
             animation = { dict = 'anim@amb@clubhouse@tutorial@bkr_tut_ig3@', name = 'machinic_loop_mechandplayer' }, -- Hành động khi nhặt hòm thính
-            duration = 3, -- Thời gian nhặt hòm thính (giây)
+            duration = 30, -- Thời gian mở hòm thính (giây)
             label = 'Đang mở hòm thính...', -- Nội dung hiển thị trên thanh tiến trình
             coords = { -- Tọa độ điểm rơi hòm thính và tâm vòng bo
                 vector3(-3250.03, -1200.2, 520.06),

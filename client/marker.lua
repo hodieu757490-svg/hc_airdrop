@@ -1,6 +1,6 @@
 CreateThread(function()
     while true do
-        if cycle and joinair and #cyclelist2 > 0 then
+        if cycle and (hasTeleportedToLobby or flyMode) and #cyclelist2 > 0 then
             for _, i in pairs(cyclelist2) do
                 if not i.isend then
                     local box = Config.Boxes[tonumber(i.item)]

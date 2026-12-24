@@ -12,6 +12,7 @@ var typetbox = ''
 var boxSet = {}
 let pathimg = ''
 let sound = {}
+let winnerDanceAudio = null
 const container2 = document.querySelector('.rows');
 let soundname, sounduse, soundvolume;
 var timecount = []
@@ -41,28 +42,75 @@ $(document).ready(function() {
 });
 
 let teamMetaCache = {};
+let teamMaxCache = {};
 let myTeamCache = null;
 let matchLive = false;
+let joinedWaiting = false;
+let matchTimerInterval = null;
+let matchSecondsLeft = 0;
+
+function formatMMSS(totalSec) {
+    totalSec = Math.max(0, Math.floor(Number(totalSec) || 0));
+    const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    return mins + ':' + secs;
+}
+
+function stopMatchCountdown() {
+    if (matchTimerInterval) {
+        clearInterval(matchTimerInterval);
+        matchTimerInterval = null;
+    }
+}
+
+function startMatchCountdown(durationSec) {
+    stopMatchCountdown();
+    matchSecondsLeft = Math.max(0, Math.floor(Number(durationSec) || 900));
+    $('#hud-center-timer').text(formatMMSS(matchSecondsLeft));
+
+    matchTimerInterval = setInterval(function() {
+        if (matchSecondsLeft > 0) {
+            matchSecondsLeft--;
+            $('#hud-center-timer').text(formatMMSS(matchSecondsLeft));
+        } else {
+            stopMatchCountdown();
+            $('#hud-center-timer').text('00:00');
+        }
+    }, 1000);
+}
+
+function renderWaitingHintBar() {
+    if (matchLive) return;
+    if (joinedWaiting) {
+        $('.detail-btn').html('<span class="hint-group is-joined"><span class="hud-joined-check">✓</span> ĐÃ THAM GIA</span>').show();
+    } else {
+        $('.detail-btn').html('<span class="hint-group"><kbd class="hud-key">O</kbd> THAM GIA</span>').show();
+    }
+}
 
 function resetTeamBarWaiting() {
+    stopMatchCountdown();
     matchLive = false;
+    joinedWaiting = false;
     myTeamCache = null;
     teamMetaCache = {};
+    teamMaxCache = {};
     $('.con.airdrop-hud-wrap').removeClass('is-live');
-    $('.hud-wing').hide();
     $('#hud-center-shield').removeClass('can-open');
-    $('#hud-center-sub').text('BẮT ĐẦU SAU');
+    $('#hud-center-sub').html('<span class="sub-accent">CÒN 4 ĐỘI</span> &bull; ĐANG TRANH ĐẤU');
+    $('#hud-center-timer').text('15:00');
     for (let t = 1; t <= 4; t++) {
         const card = $('#team-card-' + t);
         card.removeClass('is-dead is-mine');
         card.find('.team-mine-badge').hide();
-        $('#team-count-' + t).text('?');
+        $('#team-count-' + t).text('0/0');
     }
 }
 
-function updateTeamBarCounts(countsObj, myTeamId, aliveTeams) {
+function updateTeamBarCounts(countsObj, myTeamId, aliveTeams, maxCountsObj) {
     matchLive = true;
     const isArr = Array.isArray(countsObj);
+    const isMaxArr = Array.isArray(maxCountsObj);
 
     for (let t = 1; t <= 4; t++) {
         const card = $('#team-card-' + t);
@@ -72,7 +120,19 @@ function updateTeamBarCounts(countsObj, myTeamId, aliveTeams) {
             count = Number(raw || 0);
         }
 
-        $('#team-count-' + t).text(count);
+        if (maxCountsObj) {
+            const rawMax = isMaxArr ? maxCountsObj[t - 1] : (maxCountsObj[t] !== undefined ? maxCountsObj[t] : maxCountsObj[String(t)]);
+            if (rawMax !== undefined && rawMax !== null) {
+                teamMaxCache[t] = Number(rawMax || 0);
+            }
+        }
+        if (teamMaxCache[t] === undefined) {
+            teamMaxCache[t] = count;
+        } else if (count > teamMaxCache[t]) {
+            teamMaxCache[t] = count;
+        }
+
+        $('#team-count-' + t).text(count + '/' + teamMaxCache[t]);
 
         if (count <= 0) {
             card.addClass('is-dead');
@@ -92,66 +152,63 @@ function updateTeamBarCounts(countsObj, myTeamId, aliveTeams) {
     const shield = $('#hud-center-shield');
     if (aliveTeams === 1) {
         shield.addClass('can-open');
-        $('#hud-center-sub').text('CHỈ CÒN 1 ĐỘI');
-        $('#hud-center-timer').text('MỞ THÍNH!');
+        $('#hud-center-sub').html('<span class="sub-accent">CHỈ CÒN 1 ĐỘI</span> &bull; MỞ THÍNH NGAY!');
     } else {
         shield.removeClass('can-open');
-        $('#hud-center-sub').text('ĐANG DIỄN RA');
-        $('#hud-center-timer').text('CÒN ' + (aliveTeams || 0) + ' ĐỘI');
-    }
-}
-
-function showLobbyVideo() {
-    $('#lobby-video-overlay').show();
-    const vid = document.getElementById('lobby-bg-video');
-    if (vid) {
-        vid.muted = false;
-        vid.volume = soundvolume !== undefined ? soundvolume : 0.5;
-        vid.currentTime = 0;
-        vid.play().catch(() => {
-            vid.muted = true;
-            vid.play().catch(() => {});
-        });
-    }
-}
-
-function hideLobbyVideo() {
-    $('#lobby-video-overlay').hide();
-    const vid = document.getElementById('lobby-bg-video');
-    if (vid) {
-        vid.pause();
-        vid.currentTime = 0;
+        $('#hud-center-sub').html('<span class="sub-accent">CÒN ' + (aliveTeams || 0) + ' ĐỘI</span> &bull; WAVE ROLEPLAY');
     }
 }
 
 window.addEventListener('message', async function(e) {
-    if (e.data.action == 'show_video') {
-        showLobbyVideo();
+    if (e.data.action == 'play_audio') {
+        if (winnerDanceAudio) {
+            winnerDanceAudio.pause();
+            winnerDanceAudio.currentTime = 0;
+        }
+        winnerDanceAudio = new Audio('nui://' + resourceName + '/html/assets/audio/' + e.data.file);
+        winnerDanceAudio.preload = 'auto';
+        winnerDanceAudio.volume = e.data.volume !== undefined ? e.data.volume : 0.7;
+        winnerDanceAudio.play().catch((error) => console.error('Failed to play winner dance audio:', error));
         return;
-    } else if (e.data.action == 'hide_video') {
-        hideLobbyVideo();
+    } else if (e.data.action == 'stop_audio') {
+        if (winnerDanceAudio) {
+            winnerDanceAudio.pause();
+            winnerDanceAudio.currentTime = 0;
+            winnerDanceAudio = null;
+        }
+        return;
+    } else if (e.data.action == 'joined_waiting') {
+        joinedWaiting = true;
+        renderWaitingHintBar();
+        return;
+    } else if (e.data.action == 'left_waiting') {
+        joinedWaiting = false;
+        renderWaitingHintBar();
         return;
     } else if (e.data.action == 'match_start') {
-        hideLobbyVideo();
         myTeamCache = e.data.myTeam;
         const counts = {};
+        const maxCounts = {};
         if (e.data.teams) {
             $.each(e.data.teams, function(idx, item) {
                 if (item && item.id) {
                     teamMetaCache[item.id] = item;
                     counts[item.id] = item.count || 0;
+                    maxCounts[item.id] = item.maxCount !== undefined ? item.maxCount : (item.count || 0);
+                    if (item.name) {
+                        $('#team-name-' + item.id).text(String(item.name).toUpperCase());
+                    }
                 }
             });
         }
-        updateTeamBarCounts(counts, myTeamCache, e.data.aliveTeams);
+        updateTeamBarCounts(counts, myTeamCache, e.data.aliveTeams, e.data.maxCounts || maxCounts);
+        startMatchCountdown(e.data.matchDuration || 900);
         $('.con.airdrop-hud-wrap').addClass('is-live');
-        $('.hud-wing').css('display', 'flex');
-        $('.detail-btn').html('<span class="hint-group">CHỈ CÒN 1 ĐỘI MỚI ĐƯỢC MỞ THÍNH</span><span class="hint-sep"></span><span class="hint-group"><kbd class="hud-key">V</kbd> ẨN / HIỆN</span>');
         $('.con').css('display', 'flex');
         return;
     } else if (e.data.action == 'update_teams') {
         if (myTeamCache) {
-            updateTeamBarCounts(e.data.counts, myTeamCache, e.data.aliveTeams);
+            updateTeamBarCounts(e.data.counts, myTeamCache, e.data.aliveTeams, e.data.maxCounts);
         }
         return;
     } else if (e.data.action == 'hide_teams') {
@@ -163,7 +220,7 @@ window.addEventListener('message', async function(e) {
     if (e.data.action == 'start') {
         sound = e.data.SoundList
         resetTeamBarWaiting();
-        $('.detail-btn').html('<span class="hint-group"><kbd class="hud-key">O</kbd> THAM GIA</span><span class="hint-sep"></span><span class="hint-group"><kbd class="hud-key">V</kbd> ẨN / HIỆN</span>')
+        renderWaitingHintBar();
         $('.con').css('display', 'flex')
         soundname = sound.airdrop
         sounduse = e.data.Sound.enable
@@ -174,9 +231,9 @@ window.addEventListener('message', async function(e) {
         if (!myTeamCache) {
             $('.con').hide();
         } else {
-            $('.detail-btn').html('<span class="hint-group">CHỈ CÒN 1 ĐỘI MỚI ĐƯỢC MỞ THÍNH</span><span class="hint-sep"></span><span class="hint-group"><kbd class="hud-key">V</kbd> ẨN / HIỆN</span>')
+            $('.detail-btn').html('<span class="hint-group">CHỈ CÒN 1 ĐỘI MỚI ĐƯỢC MỞ THÍNH</span>')
             if (e.data.counts) {
-                updateTeamBarCounts(e.data.counts, myTeamCache, e.data.aliveTeams);
+                updateTeamBarCounts(e.data.counts, myTeamCache, e.data.aliveTeams, e.data.maxCounts);
             }
         }
     } else if (e.data.action == 'delete') {
@@ -278,11 +335,8 @@ window.addEventListener('message', async function(e) {
         })
         $(".con2").show();
     } else if (e.data.action == 'end') {
+        stopMatchCountdown();
         $(".con").hide();
-    } else if (e.data.action == 'hide') {
-        $('.con').hide()
-    } else if (e.data.action == 'show') {
-        $('.con').css('display', 'flex')
     }
 })
 
@@ -606,8 +660,23 @@ function airlist2(itemSet, Locale) {
             </div>
         </div>`)
 
+    let anyStarted = false;
+    $.each(itemSet, function(_, item) {
+        if (item.fate == 3) {
+            anyStarted = true;
+        }
+    });
+
     $('.airdorplist').html('')
-    $('.con').css('display', 'flex')
+    if (anyStarted && !myTeamCache) {
+        $('.con').hide();
+    } else if (!anyStarted) {
+        resetTeamBarWaiting();
+        renderWaitingHintBar();
+        $('.con').css('display', 'flex');
+    } else {
+        $('.con').css('display', 'flex');
+    }
     $.each(itemSet, function(index, item) {
         let eid = 'event' + index
         let aid = 'air' + index
@@ -763,10 +832,81 @@ setInterval(() => {
             let timeText = timeElement.innerText.trim();
             $('#' + id + 't').html(timeText);
             $('#' + id + 's').html(timeText);
-            $('#lobby-video-timer').html(timeText);
             if (!matchLive) {
-                $('#hud-center-timer').html(timeText);
+                $('#hud-waiting-timer').html(timeText);
             }
         }
     });
 }, 1000);
+
+// Tự động hiển thị chế độ test khi mở trên trình duyệt (localhost), không ảnh hưởng FiveM NUI
+if (typeof window.GetParentResourceName !== 'function') {
+    $(document).ready(function() {
+        document.body.classList.add('is-browser-preview');
+
+        const demoTeams = [
+            { id: 1, name: 'Đội Trắng', color: '#f8fafc', count: 4, maxCount: 5 },
+            { id: 2, name: 'Đội Hồng', color: '#ff5ca8', count: 3, maxCount: 5 },
+            { id: 3, name: 'Đội Đen', color: '#64748b', count: 5, maxCount: 5 },
+            { id: 4, name: 'Đội Xanh Dương', color: '#1e90ff', count: 2, maxCount: 5 },
+        ];
+
+        function showLivePreview() {
+            window.postMessage({
+                action: 'match_start',
+                myTeam: 2,
+                teams: demoTeams,
+                aliveTeams: 4,
+                matchDuration: 2425,
+            }, '*');
+        }
+
+        const toolbar = $(`
+            <div class="preview-toolbar">
+                <button type="button" id="pv-live">4 Đội Đang Đấu (Esports HUD)</button>
+                <button type="button" id="pv-dead">Test Loại 2 Đội (Còn 2 Đội)</button>
+                <button type="button" id="pv-win">Test Còn 1 Đội (Mở Thính!)</button>
+                <button type="button" id="pv-wait">Khung Chờ (Chưa bấm O)</button>
+                <button type="button" id="pv-joined">Khung Chờ (Đã bấm O)</button>
+            </div>
+        `);
+        $('body').append(toolbar);
+
+        $('#pv-live').on('click', showLivePreview);
+        $('#pv-dead').on('click', function() {
+            showLivePreview();
+            setTimeout(() => {
+                window.postMessage({
+                    action: 'update_teams',
+                    counts: { 1: 0, 2: 3, 3: 0, 4: 2 },
+                    aliveTeams: 2,
+                }, '*');
+            }, 30);
+        });
+        $('#pv-win').on('click', function() {
+            showLivePreview();
+            setTimeout(() => {
+                window.postMessage({
+                    action: 'update_teams',
+                    counts: { 1: 0, 2: 3, 3: 0, 4: 0 },
+                    aliveTeams: 1,
+                    winningTeam: 2,
+                }, '*');
+            }, 30);
+        });
+        $('#pv-wait').on('click', function() {
+            resetTeamBarWaiting();
+            renderWaitingHintBar();
+            $('#hud-waiting-timer').text('01:00');
+            $('.con').css('display', 'flex');
+        });
+        $('#pv-joined').on('click', function() {
+            resetTeamBarWaiting();
+            $('#hud-waiting-timer').text('00:42');
+            $('.con').css('display', 'flex');
+            window.postMessage({ action: 'joined_waiting' }, '*');
+        });
+
+        showLivePreview();
+    });
+}

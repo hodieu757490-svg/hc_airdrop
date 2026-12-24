@@ -15,7 +15,6 @@ Config.Keys = {
     action = 38,     -- Phím tương tác (mặc định: E)
     join = 'o',      -- Phím tham gia sự kiện hòm thính trong thời gian chờ
     teleport = 'g',  -- Phím mở menu dịch chuyển hòm thính
-    hide = 0,        -- Phím ẩn/hiện bảng thông báo hòm thính (mặc định: V)
 }
 
 Config.BypassRole = {
