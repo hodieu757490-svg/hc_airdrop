@@ -79,7 +79,7 @@ local lastZoneWarn = 0
 
 CreateThread(function()
     while true do
-        if cycle and event and joinair and not isDead and not isFrozenInLobby and #cyclelist2 > 0 then
+        if cycle and event and joinair and hasTeleportedToLobby and not isDead and not isFrozenInLobby and #cyclelist2 > 0 then
             local local_ped = PlayerPedId()
             local coords = GetEntityCoords(local_ped)
 
@@ -158,24 +158,6 @@ CreateThread(function()
             Wait(0)
         else
             Wait(500)
-        end
-    end
-end)
-
-local uiShow = true
-
-CreateThread(function()
-    while true do
-        if Isevent then
-            if IsControlJustPressed(0, Config.Keys.hide) then
-                uiShow = not uiShow
-                SendNUIMessage({
-                    action = uiShow and 'show' or 'hide',
-                })
-            end
-            Wait(0)
-        else
-            Wait(1000)
         end
     end
 end)

@@ -24,7 +24,7 @@ _G.Gang1 = {
 
             marker_color = { r = 255, g = 30, b = 30, a = 120 }, -- Màu đỏ của vòng thu bo hòm thính
             animation = { dict = 'anim@amb@clubhouse@tutorial@bkr_tut_ig3@', name = 'machinic_loop_mechandplayer' }, -- Hành động khi nhặt hòm thính
-            duration = 60, -- Thời gian mở hòm thính (giây - 60 giây = 1 phút)
+            duration = 30, -- Thời gian mở hòm thính (giây)
             label = 'Đang mở hòm thính...', -- Nội dung hiển thị trên thanh tiến trình
             coords = { -- Tọa độ điểm rơi hòm thính và tâm vòng bo
                 vector3(-3250.03, -1200.2, 520.06),
@@ -82,7 +82,7 @@ _G.Gang1 = {
                     opacity = 120 -- Độ mờ của vòng khu vực
                 }
             },
-            changeSkin = false, -- Đổi thành true nếu muốn tự mặc đồ sự kiện khi tham gia
+            changeSkin = false, -- Đồng phục 4 đội được cấu hình tại Config.Main.team_spawns (config.setting.lua). Bật true nếu muốn mặc thêm đồ chờ lúc ở sảnh.
             skin_detail = {
                 male = {
                     ['tshirt_1'] = 15,  ['tshirt_2'] = 0,

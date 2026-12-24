@@ -10,140 +10,92 @@
 </head>
 
 <body>
-    <!-- Interlocking Chevron Esports Airdrop + 4-Team HUD -->
+    <!-- Airdrop Waiting Box + bg-hud.png 4-Team Esports HUD -->
     <div class="con airdrop-hud-wrap" style="display: none;">
         <!-- Giữ container ẩn để tương thích bộ đếm ngược cũ -->
         <div class="airdorplist" style="display: none;"></div>
 
-        <div class="esports-hud">
-            <!-- Cánh trái: Đội 1 (Đỏ) & Đội 2 (Xanh Dương) -->
-            <div class="hud-wing hud-wing-left" style="display: none;">
-                <div class="team-card team-1" id="team-card-1" data-team="1">
-                    <div class="team-card-inner">
-                        <div class="team-mine-badge" style="display: none;">BẠN</div>
-                        <div class="team-count-badge">
-                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                            <span class="team-count-num" id="team-count-1">0</span>
-                        </div>
-                        <div class="team-crate-stage">
-                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
-                        </div>
-                        <div class="team-label-row">
-                            <span class="slashes">\\\</span>
-                            <span class="team-label-text" id="team-name-1">ĐỘI TRẮNG</span>
-                            <span class="slashes">///</span>
-                        </div>
-                    </div>
-                </div>
+        <!-- Khung đếm ngược nhỏ góc phải khi đang chờ đăng ký (trước khi sự kiện bắt đầu) -->
+        <div class="waiting-hud" id="waiting-hud">
+            <div class="waiting-title">HÒM THÍNH</div>
+            <div class="waiting-sub-row">
+                <span class="waiting-line"></span>
+                <span class="waiting-sub">BẮT ĐẦU SAU</span>
+                <span class="waiting-line"></span>
+            </div>
+            <div class="waiting-timer" id="hud-waiting-timer">05:00</div>
+        </div>
 
-                <div class="team-card team-2" id="team-card-2" data-team="2">
-                    <div class="team-card-inner">
-                        <div class="team-mine-badge" style="display: none;">BẠN</div>
-                        <div class="team-count-badge">
-                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                            <span class="team-count-num" id="team-count-2">0</span>
-                        </div>
-                        <div class="team-crate-stage">
-                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
-                        </div>
-                        <div class="team-label-row">
-                            <span class="slashes">\\\</span>
-                            <span class="team-label-text" id="team-name-2">ĐỘI HỒNG</span>
-                            <span class="slashes">///</span>
-                        </div>
-                    </div>
+        <!-- Esports HUD giữa màn hình khi sự kiện bắt đầu (sử dụng bg-hud.png) -->
+        <div class="esports-hud" id="esports-hud">
+            <img src="assets/img/bg-hud.png" class="esports-hud-bg" alt="">
+
+            <!-- Ô 1 (Ngoài cùng bên trái - Glow Đỏ/Hồng): Đội 2 (Đội Hồng) -->
+            <div class="team-card slot-pos-1 team-2" id="team-card-2" data-team="2">
+                <div class="team-stage">
+                    <div class="team-mine-badge" style="display: none;">BẠN</div>
+                    <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
+                </div>
+                <div class="team-footer">
+                    <span class="team-label-text" id="team-name-2">ĐỘI HỒNG</span>
+                    <span class="team-member-ratio" id="team-count-2">0/0</span>
                 </div>
             </div>
 
-            <!-- Khiên trung tâm AIRDROP giống ảnh mẫu (vương miện trên + tinh thể dưới + tia sét 2 bên) -->
+            <!-- Ô 2 (Sát tâm bên trái - Glow Trắng): Đội 1 (Đội Trắng) -->
+            <div class="team-card slot-pos-2 team-1" id="team-card-1" data-team="1">
+                <div class="team-stage">
+                    <div class="team-mine-badge" style="display: none;">BẠN</div>
+                    <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
+                </div>
+                <div class="team-footer">
+                    <span class="team-label-text" id="team-name-1">ĐỘI TRẮNG</span>
+                    <span class="team-member-ratio" id="team-count-1">0/0</span>
+                </div>
+            </div>
+
+            <!-- Khung trung tâm trên bg-hud.png (Giống UI mẫu: Title lớn + Subtitle ở giữa, Đồng hồ đếm ngược ở tab dưới) -->
             <div class="hud-center-shield" id="hud-center-shield">
-                <svg class="shield-frame-svg" viewBox="0 0 260 124" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="shieldBorderGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#38bdf8"/>
-                            <stop offset="50%" stop-color="#1d4ed8"/>
-                            <stop offset="100%" stop-color="#38bdf8"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Khung ngoài chính -->
-                    <path class="shield-outer-path" d="M 24 14 L 84 14 L 96 4 L 164 4 L 176 14 L 236 14 L 248 26 L 248 96 L 236 108 L 168 108 L 154 120 L 106 120 L 92 108 L 24 108 L 12 96 L 12 26 Z" fill="rgba(5, 16, 40, 0.94)" stroke="url(#shieldBorderGrad)" stroke-width="2.5"/>
-                    <!-- Đường viền mảnh bên trong -->
-                    <path class="shield-inner-path" d="M 28 20 L 86 20 L 98 10 L 162 10 L 174 20 L 232 20 L 242 30 L 242 92 L 232 102 L 166 102 L 152 114 L 108 114 L 94 102 L 28 102 L 18 92 L 18 30 Z" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2"/>
-                    <!-- Thanh sáng vương miện trên -->
-                    <polygon class="shield-crown-bar" points="104,7 156,7 150,13 110,13" fill="#38bdf8"/>
-                    <!-- Tinh thể phát sáng đáy -->
-                    <polygon class="shield-gem-bar" points="116,108 144,108 150,113 144,118 116,118 110,113" fill="#38bdf8"/>
-                </svg>
-
-                <!-- Tia sét điện 2 bên khiên -->
-                <svg class="shield-bolt bolt-left" viewBox="0 0 40 80" aria-hidden="true">
-                    <path d="M 4 6 L 20 34 L 12 36 L 34 74 L 14 44 L 22 42 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
-                </svg>
-                <svg class="shield-bolt bolt-right" viewBox="0 0 40 80" aria-hidden="true">
-                    <path d="M 36 6 L 20 34 L 28 36 L 6 74 L 26 44 L 18 42 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
-                </svg>
-
-                <!-- 4 góc corner-triangle.png -->
-                <img src="assets/img/corner-triangle.png" class="hud-corner tl" alt="">
-                <img src="assets/img/corner-triangle.png" class="hud-corner tr" alt="">
-                <img src="assets/img/corner-triangle.png" class="hud-corner bl" alt="">
-                <img src="assets/img/corner-triangle.png" class="hud-corner br" alt="">
-
-                <div class="shield-content">
-                    <div class="shield-title">HÒM THÍNH</div>
-                    <div class="shield-sub-row">
-                        <span class="shield-line"></span>
-                        <span class="shield-sub" id="hud-center-sub">BẮT ĐẦU SAU</span>
-                        <span class="shield-line"></span>
+                <div class="center-main-area">
+                    <div class="shield-title-wrap">
+                        <span class="shield-title-ghost" aria-hidden="true">HÒM THÍNH</span>
+                        <div class="shield-title">HÒM THÍNH</div>
                     </div>
-                    <div class="shield-timer" id="hud-center-timer">05:00</div>
+                    <div class="shield-sub" id="hud-center-sub"><span class="sub-accent">CÒN 4 ĐỘI</span> &bull; ĐANG
+                        TRANH ĐẤU</div>
+                </div>
+                <div class="center-bottom-tab">
+                    <span class="shield-timer" id="hud-center-timer">15:00</span>
                 </div>
             </div>
 
-            <!-- Cánh phải: Đội 3 (Xanh Lá) & Đội 4 (Vàng) -->
-            <div class="hud-wing hud-wing-right" style="display: none;">
-                <div class="team-card team-3" id="team-card-3" data-team="3">
-                    <div class="team-card-inner">
-                        <div class="team-mine-badge" style="display: none;">BẠN</div>
-                        <div class="team-count-badge">
-                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                            <span class="team-count-num" id="team-count-3">0</span>
-                        </div>
-                        <div class="team-crate-stage">
-                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
-                        </div>
-                        <div class="team-label-row">
-                            <span class="slashes">\\\</span>
-                            <span class="team-label-text" id="team-name-3">ĐỘI ĐEN</span>
-                            <span class="slashes">///</span>
-                        </div>
-                    </div>
+            <!-- Ô 3 (Sát tâm bên phải - Glow Đen): Đội 3 (Đội Đen) -->
+            <div class="team-card slot-pos-3 team-3" id="team-card-3" data-team="3">
+                <div class="team-stage">
+                    <div class="team-mine-badge" style="display: none;">BẠN</div>
+                    <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
                 </div>
+                <div class="team-footer">
+                    <span class="team-label-text" id="team-name-3">ĐỘI ĐEN</span>
+                    <span class="team-member-ratio" id="team-count-3">0/0</span>
+                </div>
+            </div>
 
-                <div class="team-card team-4" id="team-card-4" data-team="4">
-                    <div class="team-card-inner">
-                        <div class="team-mine-badge" style="display: none;">BẠN</div>
-                        <div class="team-count-badge">
-                            <svg class="team-user-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                            <span class="team-count-num" id="team-count-4">0</span>
-                        </div>
-                        <div class="team-crate-stage">
-                            <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
-                        </div>
-                        <div class="team-label-row">
-                            <span class="slashes">\\\</span>
-                            <span class="team-label-text" id="team-name-4">ĐỘI XANH DƯƠNG</span>
-                            <span class="slashes">///</span>
-                        </div>
-                    </div>
+            <!-- Ô 4 (Ngoài cùng bên phải - Glow Xanh Dương): Đội 4 (Đội Xanh Dương) -->
+            <div class="team-card slot-pos-4 team-4" id="team-card-4" data-team="4">
+                <div class="team-stage">
+                    <div class="team-mine-badge" style="display: none;">BẠN</div>
+                    <img src="assets/img/cyber_crate.png" alt="" class="team-crate-img">
+                </div>
+                <div class="team-footer">
+                    <span class="team-label-text" id="team-name-4">ĐỘI XANH DƯƠNG</span>
+                    <span class="team-member-ratio" id="team-count-4">0/0</span>
                 </div>
             </div>
         </div>
 
         <div class="detail-btn hud-hint-bar">
             <span class="hint-group"><kbd class="hud-key">O</kbd> THAM GIA</span>
-            <span class="hint-sep"></span>
-            <span class="hint-group"><kbd class="hud-key">V</kbd> ẨN / HIỆN</span>
         </div>
     </div>
 
@@ -233,18 +185,6 @@
                     <div class="admin-cm" onclick="action()"><span>Xác nhận</span></div>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Video chờ trước khi chia 4 đội -->
-    <div class="lobby-video-overlay" id="lobby-video-overlay" style="display: none;">
-        <video id="lobby-bg-video" src="assets/img/bg.webm" loop playsinline preload="auto"></video>
-        <div class="lobby-video-dim"></div>
-        <div class="lobby-video-content">
-            <div class="lobby-video-badge">SỰ KIỆN HÒM THÍNH 4 ĐỘI</div>
-            <div class="lobby-video-title">ĐANG CHỜ BẮT ĐẦU...</div>
-            <div class="lobby-video-sub"></div>
-            <div class="lobby-video-timer" id="lobby-video-timer">--:--</div>
         </div>
     </div>
 

@@ -5,168 +5,117 @@
     --baseH: 2160;
     --px-to-vh: calc(1vh / var(--baseH) * 100 * var(--scale));
     --px-to-vh2: calc(1vh / 1080 * 100 * var(--scale));
-    --color-bg-con:#111c21;
+    --color-bg-con: #111c21;
     --color-bg-con2: rgba(29, 51, 68, 0.733);
-    --linear-bg-con2: linear-gradient(180deg, rgba(29,51,68,0.73) 0%, rgba(37,47,55,0.73) 100%);
-    --color-detail-btn:#111c21;
-    --color-text:#ffffff;
-    --color-text2:#47bbe6;
+    --linear-bg-con2: linear-gradient(180deg, rgba(29, 51, 68, 0.73) 0%, rgba(37, 47, 55, 0.73) 100%);
+    --color-detail-btn: #111c21;
+    --color-text: #ffffff;
+    --color-text2: #47bbe6;
     --color-text3: rgba(255, 255, 255, 0.445);
-    --stroke-anm-item:#3a7dac;
-    --anm-item-bg:rgb(14,68,111);
-    --linear-anm-text:linear-gradient(49deg, rgba(34, 95, 138, 0.87) 0%, #3a7dacdc 58%);
-    --bg-admincon:rgba(27, 27, 27, 0.842);
-    --menager :#121313e5;
-    --stroke-menager :#353535;
-    --bg-con2-w:#040c14d0;
-    --stroke-con2-w:#353535;
-    --bg-con3:#040c14da;
-    --bg-header:#173b55;
-    --stroke-header:#1d83a84d;
+    --stroke-anm-item: #3a7dac;
+    --anm-item-bg: rgb(14, 68, 111);
+    --linear-anm-text: linear-gradient(49deg, rgba(34, 95, 138, 0.87) 0%, #3a7dacdc 58%);
+    --bg-admincon: rgba(27, 27, 27, 0.842);
+    --menager: #121313e5;
+    --stroke-menager: #353535;
+    --bg-con2-w: #040c14d0;
+    --stroke-con2-w: #353535;
+    --bg-con3: #040c14da;
+    --bg-header: #173b55;
+    --stroke-header: #1d83a84d;
     --bg-detail-warp: #1d1d1d;
     --stroke-detail-warp: #303030;
-    --bg-warp-name:#383838;
-    --warp-box-stroke:#3a7dac;
-    --bg-warp-box:rgb(14,68,111);
-    --linear-warp-box:linear-gradient(49deg, rgba(14,68,111,0.8) 0%, rgba(37,47,55,0.8) 58%);
-    --box-player:rgb(34,95,138);
-    --linear-box-player:linear-gradient(49deg, rgba(34,95,138,1) 0%, rgba(7,22,33,1) 58%);
-    --stroke-admin-cm :#838383;
-    --bg-admin-cm:rgb(34,95,138);
-    --linear-admin-cm: linear-gradient(49deg, rgba(34,95,138,1) 0%, #3a7dac 58%);
-    --admin-btn: rgb(34,95,138);
-    --linear-admin-btn:linear-gradient(49deg, rgba(34,95,138,1) 0%, rgba(7,22,33,1) 58%);
-    --stroke-admin-btn:#3a7dac;
-    --stroke-box-itme:#4dc7ff;
-    --bg-box-item:#0d0d0d;
-    --stroke-airdropall:#4dc7ff;
-    --bg-airdropall:rgb(34,95,138);
-    --linear-airdropall:linear-gradient(49deg, rgba(34,95,138,1) 0%, rgba(7,22,33,1) 58%);
-    --bg-color-airdrop:#0d0d0d;
-    --color-box-item2:#121212;
-    --stroke-box-item2:#292929;
-    --bg-airdrop-item:#303030;
-    --stroke-airdrop-item:#4d4d4d;
-    --warp-btn-g:#6d6d6d;
-    --bg-warp:#112b3f;
-    --stroke-warp:#3a7dac;
-    --bg-warp-warp:#161616;
+    --bg-warp-name: #383838;
+    --warp-box-stroke: #3a7dac;
+    --bg-warp-box: rgb(14, 68, 111);
+    --linear-warp-box: linear-gradient(49deg, rgba(14, 68, 111, 0.8) 0%, rgba(37, 47, 55, 0.8) 58%);
+    --box-player: rgb(34, 95, 138);
+    --linear-box-player: linear-gradient(49deg, rgba(34, 95, 138, 1) 0%, rgba(7, 22, 33, 1) 58%);
+    --stroke-admin-cm: #838383;
+    --bg-admin-cm: rgb(34, 95, 138);
+    --linear-admin-cm: linear-gradient(49deg, rgba(34, 95, 138, 1) 0%, #3a7dac 58%);
+    --admin-btn: rgb(34, 95, 138);
+    --linear-admin-btn: linear-gradient(49deg, rgba(34, 95, 138, 1) 0%, rgba(7, 22, 33, 1) 58%);
+    --stroke-admin-btn: #3a7dac;
+    --stroke-box-itme: #4dc7ff;
+    --bg-box-item: #0d0d0d;
+    --stroke-airdropall: #4dc7ff;
+    --bg-airdropall: rgb(34, 95, 138);
+    --linear-airdropall: linear-gradient(49deg, rgba(34, 95, 138, 1) 0%, rgba(7, 22, 33, 1) 58%);
+    --bg-color-airdrop: #0d0d0d;
+    --color-box-item2: #121212;
+    --stroke-box-item2: #292929;
+    --bg-airdrop-item: #303030;
+    --stroke-airdrop-item: #4d4d4d;
+    --warp-btn-g: #6d6d6d;
+    --bg-warp: #112b3f;
+    --stroke-warp: #3a7dac;
+    --bg-warp-warp: #161616;
     --bg-warp-time: #111111;
-    --stroke-warp-time:#3b3b3b;
+    --stroke-warp-time: #3b3b3b;
     --bg-warp-line: rgba(255, 255, 255, 0.5);
-    --bg-time-list: rgb(17,43,63);
-    --linear-time-line: linear-gradient(80deg, rgba(17,43,63,0.9) 9%, rgba(17,43,63,0.8) 61%, rgba(37,47,55,0) 100%);
-    --bg-air-warp: rgb(24,58,82);
-    --linear-air-warp: linear-gradient(90deg, rgba(24,58,82,1) 0%, rgba(24,58,82,0.8) 59%, rgba(232,207,171,0) 100%);
-    --bg-cycle:red;
+    --bg-time-list: rgb(17, 43, 63);
+    --linear-time-line: linear-gradient(80deg, rgba(17, 43, 63, 0.9) 9%, rgba(17, 43, 63, 0.8) 61%, rgba(37, 47, 55, 0) 100%);
+    --bg-air-warp: rgb(24, 58, 82);
+    --linear-air-warp: linear-gradient(90deg, rgba(24, 58, 82, 1) 0%, rgba(24, 58, 82, 0.8) 59%, rgba(232, 207, 171, 0) 100%);
+    --bg-cycle: red;
     --bg-detail: #383838;
-    --stroke-detail:#444444;
-    --bg-line:#47bbe6;
-    --bg-warp-btn:#317db3;
-    --stroke-warp-btn:#7cdfff;
-    --btn-addrow:#4CAF50;
-    --btn-removerow:#f44336;
-    --bg-scrollbar:#353535;
-    --color-thumb:#296e9f;
-    --color-thumb-hover:#2f7db4;
-    --bg-dropdown:#2c2c2c;
-    --stroke-dropdown:#4e4e4e;
-    --bg-checkbox:#2c2c2c;
-    --stroke-checkbox:#4e4e4e;
-    --custom-checkbox:#3c97f1;
-    --check-in-c:#ffffff;
-    --add-btn:#3c97f1;
-    --stroke-add-btn:#69b4ff;
-    --bg-hover-text:#2c2c2c;
-    --add-btn-hover:#3c97f1;
-    --custom-dropdown:#333;
-    --stroke-custom-dropdown:#555;
-    --dropdown-selected:rgba(255, 255, 255, 0.336);
-    --dropdown-options:#333;
-    --stroke-dropdown-options:#555;
+    --stroke-detail: #444444;
+    --bg-line: #47bbe6;
+    --bg-warp-btn: #317db3;
+    --stroke-warp-btn: #7cdfff;
+    --btn-addrow: #4CAF50;
+    --btn-removerow: #f44336;
+    --bg-scrollbar: #353535;
+    --color-thumb: #296e9f;
+    --color-thumb-hover: #2f7db4;
+    --bg-dropdown: #2c2c2c;
+    --stroke-dropdown: #4e4e4e;
+    --bg-checkbox: #2c2c2c;
+    --stroke-checkbox: #4e4e4e;
+    --custom-checkbox: #3c97f1;
+    --check-in-c: #ffffff;
+    --add-btn: #3c97f1;
+    --stroke-add-btn: #69b4ff;
+    --bg-hover-text: #2c2c2c;
+    --add-btn-hover: #3c97f1;
+    --custom-dropdown: #333;
+    --stroke-custom-dropdown: #555;
+    --dropdown-selected: rgba(255, 255, 255, 0.336);
+    --dropdown-options: #333;
+    --stroke-dropdown-options: #555;
     --bg-dropdown-item: #111;
     --stroke-dropdown-item: #3a7dac;
-    --bg-airdorp-item-btn:#f81313;
-    --stroke-airdorp-item-btn:#fc3737;
-    --dropdown-item-hover:#0056b3;
+    --bg-airdorp-item-btn: #f81313;
+    --stroke-airdorp-item-btn: #fc3737;
+    --dropdown-item-hover: #0056b3;
 }
 
-/* Màn hình video chờ chia 4 đội */
-.lobby-video-overlay {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 9000;
-    background: #000;
-    overflow: hidden;
-    font-family: 'Kanit', sans-serif;
+/* Trạng thái ĐÃ THAM GIA trên thanh HUD */
+.hint-group.is-joined {
+    color: #4ade80;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.55);
 }
 
-.lobby-video-overlay video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.lobby-video-dim {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 100%);
-}
-
-.lobby-video-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+.hud-joined-check {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    color: #fff;
-    padding: 20px;
-}
-
-.lobby-video-badge {
-    padding: 6px 18px;
-    border-radius: 999px;
-    background: rgba(71, 187, 230, 0.2);
-    border: 1px solid rgba(71, 187, 230, 0.7);
-    color: #7cdfff;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
-}
-
-.lobby-video-title {
-    font-size: 46px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-family: 'Chakra Petch', 'Kanit', sans-serif;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 3px;
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-}
-
-.lobby-video-sub {
-    margin-top: 10px;
-    font-size: 18px;
-    color: rgba(255, 255, 255, 0.85);
-    max-width: 600px;
-}
-
-.lobby-video-timer {
-    margin-top: 22px;
-    font-size: 56px;
-    font-weight: 700;
-    color: #47bbe6;
-    text-shadow: 0 0 24px rgba(71, 187, 230, 0.65);
+    color: #052e16;
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    border-radius: 3px;
+    box-shadow: 0 2px 0 #14532d, 0 0 8px rgba(74, 222, 128, 0.55);
 }
 
 /* ============================================================
-   INTERLOCKING CHEVRON ESPORTS AIRDROP + 4-TEAM HUD (Reference)
+   AIRDROP WAITING HUD + BG-HUD.PNG 4-TEAM ESPORTS HUD
    ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Russo+One&display=swap');
 
@@ -190,324 +139,43 @@
 }
 
 .con.airdrop-hud-wrap.is-live {
+    top: 16px !important;
     left: 50% !important;
     right: auto !important;
     transform: translateX(-50%) !important;
     align-items: center;
 }
 
-.esports-hud {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0px;
-    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.78));
-}
-
-.hud-wing {
-    display: flex;
-    align-items: center;
-}
-
-.hud-wing-left {
-    margin-right: -12px;
-}
-
-.hud-wing-right {
-    margin-left: -12px;
-}
-
-/* ---------- THẺ ĐỘI DẠNG MŨI TÊN CHEVRON LỒNG NHAU GIỐNG ẢNH MẪU ---------- */
-.team-card {
-    --team-accent: #38bdf8;
-    --team-glow: rgba(56, 189, 248, 0.65);
-    --team-bg-top: rgba(8, 30, 74, 0.94);
-    --team-bg-bot: rgba(3, 12, 32, 0.97);
-    --crate-filter: saturate(1.25);
-
+/* ---------- KHUNG ĐẾM NGƯỢC GÓC PHẢI KHI ĐANG CHỜ ĐĂNG KÝ ---------- */
+.waiting-hud {
     position: relative;
-    width: 146px;
-    height: 88px;
-    padding: 2px;
-    background: linear-gradient(180deg, var(--team-accent) 0%, rgba(12, 34, 78, 0.92) 55%, var(--team-accent) 100%);
-    clip-path: polygon(0% 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 0% 100%, 16px 50%);
-    transition: filter 0.35s ease, opacity 0.35s ease, transform 0.25s ease;
-}
-
-.hud-wing-left .team-card + .team-card {
-    margin-left: -10px;
-}
-
-.hud-wing-right .team-card {
-    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 50%, 100% 100%, 16px 100%, 0% 50%);
-}
-
-.hud-wing-right .team-card + .team-card {
-    margin-left: -10px;
-}
-
-.team-card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background:
-        linear-gradient(180deg, var(--team-bg-top) 0%, var(--team-bg-bot) 100%),
-        url('../img/hud_bg.jpg') center/cover no-repeat;
-    clip-path: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px 18px 6px;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-
-.team-card-inner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 42%, var(--team-glow) 0%, transparent 65%);
-    opacity: 0.4;
-    pointer-events: none;
-}
-
-/* 4 bảng màu đội sắc nét + chuyển màu hòm 3D cyber_crate.jpg theo từng đội */
-.team-card.team-1 {
-    --team-accent: #f8fafc;
-    --team-glow: rgba(248, 250, 252, 0.65);
-    --team-bg-top: rgba(51, 65, 85, 0.94);
-    --team-bg-bot: rgba(15, 23, 42, 0.97);
-    --crate-filter: grayscale(1) brightness(1.35);
-}
-
-.team-card.team-2 {
-    --team-accent: #ff5ca8;
-    --team-glow: rgba(255, 92, 168, 0.7);
-    --team-bg-top: rgba(74, 20, 48, 0.94);
-    --team-bg-bot: rgba(32, 8, 22, 0.97);
-    --crate-filter: hue-rotate(285deg) saturate(1.8) brightness(1.08);
-}
-
-.team-card.team-3 {
-    --team-accent: #64748b;
-    --team-glow: rgba(100, 116, 139, 0.65);
-    --team-bg-top: rgba(30, 41, 59, 0.94);
-    --team-bg-bot: rgba(8, 12, 20, 0.97);
-    --crate-filter: grayscale(1) brightness(0.55);
-}
-
-.team-card.team-4 {
-    --team-accent: #1e90ff;
-    --team-glow: rgba(30, 144, 255, 0.65);
-    --team-bg-top: rgba(6, 36, 78, 0.94);
-    --team-bg-bot: rgba(3, 14, 34, 0.97);
-    --crate-filter: saturate(1.3) brightness(1.08);
-}
-
-/* Nổi bật đội của bạn */
-.team-card.is-mine {
-    transform: translateY(-3px);
-    filter: drop-shadow(0 0 12px var(--team-glow));
-    z-index: 3;
-}
-
-.team-mine-badge {
-    position: absolute;
-    top: 4px;
-    left: 16px;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    color: #050a14;
-    background: var(--team-accent);
-    padding: 0 5px;
-    border-radius: 2px;
-    line-height: 14px;
-    z-index: 4;
-}
-
-.hud-wing-right .team-mine-badge {
-    left: auto;
-    right: 16px;
-}
-
-/* Badge số người sống góc trên */
-.team-count-badge {
-    position: absolute;
-    top: 5px;
-    right: 20px;
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: rgba(3, 8, 18, 0.82);
-    border: 1px solid var(--team-accent);
-    z-index: 4;
-    box-shadow: 0 0 8px var(--team-glow);
-}
-
-.hud-wing-right .team-count-badge {
-    right: auto;
-    left: 20px;
-}
-
-.team-user-svg {
-    width: 11px;
-    height: 11px;
-    color: var(--team-accent);
-}
-
-.team-count-num {
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.1;
-    color: #ffffff;
-    font-variant-numeric: tabular-nums;
-}
-
-/* Hòm 3D Cyber đặt giữa thẻ giống ảnh mẫu */
-.team-crate-stage {
-    position: relative;
-    width: 68px;
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-    margin-top: 2px;
-}
-
-.team-crate-img {
-    width: 68px;
-    height: 68px;
-    object-fit: contain;
-    filter: var(--crate-filter) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
-}
-
-.team-label-row {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    color: #ffffff;
-    white-space: nowrap;
-    margin-top: -2px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-}
-
-.team-label-row .slashes {
-    color: var(--team-accent);
-    font-size: 9px;
-    font-weight: 700;
-}
-
-/* Đội chết hết -> tối hẳn đi */
-.team-card.is-dead {
-    filter: grayscale(100%) brightness(0.32) !important;
-    opacity: 0.58;
-    transform: none !important;
-}
-
-.team-card.is-dead .team-label-text {
-    text-decoration: line-through;
-    color: #94a3b8;
-}
-
-/* ---------- KHIÊN TRUNG TÂM AIRDROP (VƯƠNG MIỆN + TINH THỂ + SÉT 2 BÊN) ---------- */
-.hud-center-shield {
-    --shield-accent: #22a7ff;
-    --shield-glow: rgba(34, 167, 255, 0.65);
-
-    position: relative;
-    width: 244px;
-    height: 114px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 5;
-}
-
-.shield-frame-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    filter: drop-shadow(0 0 12px rgba(34, 167, 255, 0.45));
-}
-
-.hud-center-shield.can-open {
-    --shield-accent: #22a7ff;
-    --shield-glow: rgba(34, 167, 255, 0.75);
-}
-
-/* Tia sét điện 2 bên khung trung tâm */
-.shield-bolt {
-    position: absolute;
-    width: 26px;
-    height: 54px;
-    bottom: 10px;
-    z-index: 4;
-    pointer-events: none;
-    filter: drop-shadow(0 0 8px var(--shield-accent));
-    animation: boltFlicker 2.8s ease-in-out infinite;
-}
-
-.shield-bolt.bolt-left { left: 10px; }
-.shield-bolt.bolt-right { right: 10px; animation-delay: 1.4s; }
-
-@keyframes boltFlicker {
-    0%, 100% { opacity: 0.95; }
-    48% { opacity: 0.95; }
-    50% { opacity: 0.45; }
-    52% { opacity: 1; }
-    55% { opacity: 0.6; }
-    58% { opacity: 0.95; }
-}
-
-.hud-corner {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-    z-index: 6;
-    pointer-events: none;
-    filter: drop-shadow(0 0 6px var(--shield-glow));
-}
-.hud-corner.tl { top: 8px; left: 6px; transform: scale(-1, -1); }
-.hud-corner.tr { top: 8px; right: 6px; transform: scaleY(-1); }
-.hud-corner.bl { bottom: 8px; left: 6px; transform: scaleX(-1); }
-.hud-corner.br { bottom: 8px; right: 6px; transform: none; }
-
-.shield-content {
-    position: relative;
-    z-index: 3;
+    min-width: 214px;
+    padding: 10px 22px 11px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(8, 22, 52, 0.94) 0%, rgba(4, 10, 26, 0.96) 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.65);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), inset 0 0 18px rgba(34, 167, 255, 0.18);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 0 26px;
 }
 
-.shield-title {
+.con.airdrop-hud-wrap.is-live .waiting-hud {
+    display: none !important;
+}
+
+.waiting-title {
     font-family: 'Russo One', 'Chakra Petch', 'Kanit', sans-serif;
-    font-size: 21px;
-    font-weight: 400;
-    letter-spacing: 2.2px;
+    font-size: 19px;
+    letter-spacing: 2px;
     color: #ffffff;
-    line-height: 1.05;
-    text-shadow: 0 0 14px var(--shield-glow);
+    line-height: 1.1;
+    text-shadow: 0 0 14px rgba(34, 167, 255, 0.65);
 }
 
-.shield-sub-row {
+.waiting-sub-row {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -515,84 +183,446 @@
     margin: 4px 0 2px;
 }
 
-.shield-line {
-    width: 24px;
+.waiting-line {
+    width: 22px;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent, var(--shield-accent), transparent);
+    background: linear-gradient(90deg, transparent, #38bdf8, transparent);
 }
 
-.shield-sub {
+.waiting-sub {
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     color: #7dd3fc;
     text-transform: uppercase;
-    white-space: nowrap;
 }
 
-.hud-center-shield.can-open .shield-sub {
-    color: #7dd3fc;
-}
-
-.shield-timer {
+.waiting-timer {
     font-family: 'Russo One', 'Chakra Petch', 'Kanit', sans-serif;
-    font-size: 28px;
-    font-weight: 400;
-    letter-spacing: 3px;
+    font-size: 26px;
+    letter-spacing: 2.5px;
     color: #ffffff;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 16px var(--shield-glow);
+    text-shadow: 0 0 16px rgba(34, 167, 255, 0.65);
 }
 
-.hud-center-shield.can-open .shield-timer {
-    color: #38bdf8;
-    font-size: 22px;
-    letter-spacing: 2px;
+/* ---------- ESPORTS HUD GIỮA MÀN HÌNH DÙNG BG-HUD.PNG (2457 x 384) ---------- */
+.esports-hud {
+    display: none;
+    position: relative;
+    width: min(880px, 78vw);
+    aspect-ratio: 2457 / 384;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.78));
+    user-select: none;
 }
 
-/* ---------- PHÍM GỢI Ý DẠNG KEYCAP GAME ---------- */
-.detail-btn.hud-hint-bar {
-    position: static !important;
-    margin-top: 4px !important;
-    height: auto !important;
-    padding: 4px 12px !important;
-    border-radius: 4px !important;
-    background: rgba(5, 13, 30, 0.88) !important;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+.con.airdrop-hud-wrap.is-live .esports-hud {
+    display: block;
+}
+
+.esports-hud-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+/* ---------- 4 Ô ĐỘI TRÊN BG-HUD.PNG ---------- */
+.team-card {
+    --team-accent: #38bdf8;
+    --team-glow: rgba(56, 189, 248, 0.65);
+    --crate-filter: saturate(1.25);
+
+    position: absolute;
+    top: 3.13%;
+    height: 53.65%;
     display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 10px !important;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    color: rgba(255, 255, 255, 0.88) !important;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
-.hint-group {
+/* Tọa độ khớp 100% với 4 khung trong bg-hud.png */
+.team-card.slot-pos-1 {
+    left: 1.75%;
+    width: 15.63%;
+}
+
+.team-card.slot-pos-2 {
+    left: 18.11%;
+    width: 16.65%;
+    clip-path: polygon(0% 0%, 100% 0%, 66.5% 100%, 0% 100%);
+}
+
+.team-card.slot-pos-3 {
+    left: 65.12%;
+    width: 16.44%;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 33.5% 100%);
+}
+
+.team-card.slot-pos-4 {
+    left: 82.30%;
+    width: 15.59%;
+}
+
+/* Màu sắc từng đội */
+.team-card.team-1 {
+    --team-accent: #f8fafc;
+    --team-glow: rgba(248, 250, 252, 0.65);
+    --crate-filter: grayscale(1) brightness(1.35);
+}
+
+.team-card.team-2 {
+    --team-accent: #ff5ca8;
+    --team-glow: rgba(255, 92, 168, 0.72);
+    --crate-filter: hue-rotate(285deg) saturate(1.8) brightness(1.08);
+}
+
+.team-card.team-3 {
+    --team-accent: #94a3b8;
+    --team-glow: rgba(148, 163, 184, 0.6);
+    --crate-filter: grayscale(1) brightness(0.6);
+}
+
+.team-card.team-4 {
+    --team-accent: #38bdf8;
+    --team-glow: rgba(56, 189, 248, 0.72);
+    --crate-filter: saturate(1.35) brightness(1.08);
+}
+
+.team-card.is-mine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top: 2px solid var(--team-accent);
+    box-shadow: inset 0 10px 20px -6px var(--team-glow);
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.team-stage {
+    position: relative;
+    width: 100%;
+    height: 72%;
     display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.hint-sep {
-    width: 1px;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.18);
-}
-
-.hud-key {
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    font-family: 'Chakra Petch', 'Kanit', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    color: #050d1a;
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-    border-radius: 3px;
-    box-shadow: 0 2px 0 #075985, 0 0 8px rgba(34, 167, 255, 0.5);
+    box-sizing: border-box;
 }
+
+/* Đẩy nhẹ nội dung 2 ô vát chéo vào tâm phần không vát */
+.team-card.slot-pos-2 .team-stage {
+    padding-right: 16%;
+}
+
+.team-card.slot-pos-3 .team-stage {
+    padding-left: 16%;
+}
+
+.team-crate-img {
+    height: 90%;
+    width: auto;
+    max-width: 60%;
+    object-fit: contain;
+    filter: var(--crate-filter) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+}
+
+.team-mine-badge {
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: #050a14;
+    background: var(--team-accent);
+    padding: 0 5px;
+    border-radius: 3px;
+    line-height: 13px;
+    z-index: 4;
+    box-shadow: 0 0 8px var(--team-glow);
+}
+
+.team-card.slot-pos-3 .team-mine-badge,
+.team-card.slot-pos-4 .team-mine-badge {
+    left: auto;
+    right: 7px;
+}
+
+/* Thanh chân thẻ: Tên đội bên trái - Số thành viên (3/5) bên phải */
+.team-footer {
+    position: relative;
+    width: 100%;
+    height: 28%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    box-sizing: border-box;
+    padding: 0 9px;
+}
+
+.team-card.slot-pos-2 .team-footer {
+    padding: 0 34% 0 9px;
+}
+
+.team-card.slot-pos-3 .team-footer {
+    padding: 0 9px 0 34%;
+}
+
+.team-label-text {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--team-accent);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.team-member-ratio {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+/* Đội bị loại hết -> phủ tối đúng khung ô trên bg-hud.png */
+.team-card.is-dead {
+    background: rgba(2, 6, 14, 0.66);
+    filter: grayscale(100%);
+}
+
+.team-card.is-dead .team-stage,
+.team-card.is-dead .team-footer {
+    opacity: 0.42;
+}
+
+.team-card.is-dead .team-label-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* ---------- KHUNG TRUNG TÂM TRÊN BG-HUD.PNG (GIỐNG UI MẪU) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700;1,800&family=Montserrat:ital,wght@1,800;1,900&display=swap');
+
+.hud-center-shield {
+    --shield-accent: #38bdf8;
+    --shield-glow: rgba(56, 189, 248, 0.65);
+
+    position: absolute;
+    top: 0;
+    left: 30.2%;
+    width: 39.6%;
+    height: 94%;
+    pointer-events: none;
+}
+
+.hud-center-shield.can-open {
+    --shield-accent: #4ade80;
+    --shield-glow: rgba(74, 222, 128, 0.75);
+}
+
+/* Phần hình thang lớn ở giữa (Y = 12%..65%) */
+.center-main-area {
+    position: absolute;
+    top: 12%;
+    left: 6%;
+    width: 88%;
+    height: 53%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+}
+
+.shield-title-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shield-title-ghost {
+    position: absolute;
+    font-family: 'Montserrat', 'Russo One', 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(56, 189, 248, 0.16);
+    white-space: nowrap;
+    transform: scale(1.12);
+    pointer-events: none;
+    user-select: none;
+}
+
+.shield-title {
+    position: relative;
+    font-family: 'Montserrat', 'Russo One', 'Kanit', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 1.8px;
+    color: #ffffff;
+    line-height: 1.02;
+    white-space: nowrap;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85), 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+
+    .shield-sub {
+        font-family: 'Chakra Petch', 'Kanit', sans-serif;
+        font-style: italic;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.1px;
+        color: #ffffff;
+        text-transform: uppercase;
+        white-space: nowrap;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+        .shield-sub .sub-accent {
+            color: #38bdf8;
+        }
+
+        .hud-center-shield.can-open .shield-sub .sub-accent {
+            color: #4ade80;
+        }
+
+        /* Phần tab màu xanh dương dưới đáy tâm bg-hud.png: Hiển thị đồng hồ đếm ngược lớn giống UI mẫu */
+        .center-bottom-tab {
+            position: absolute;
+            top: 70.5%;
+            left: 26%;
+            width: 48%;
+            height: 28.5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+
+            .shield-timer {
+                font-family: 'Montserrat', 'Chakra Petch', 'Kanit', sans-serif;
+                font-style: italic;
+                font-weight: 900;
+                font-size: 22px;
+                letter-spacing: 1.5px;
+                color: #ffffff;
+                line-height: 1;
+                font-variant-numeric: tabular-nums;
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 12px rgba(255, 255, 255, 0.25);
+            }
+
+
+                /* Ẩn thanh gợi ý bên dưới khi đang ở chế độ Esports HUD để tab đồng hồ dưới đáy thoáng giống UI mẫu */
+                .con.airdrop-hud-wrap.is-live .detail-btn.hud-hint-bar {
+                    display: none !important;
+                }
+
+                /* ---------- PHÍM GỢI Ý DẠNG KEYCAP GAME ---------- */
+                .detail-btn.hud-hint-bar {
+                    position: static !important;
+                    margin-top: 4px !important;
+                    height: auto !important;
+                    padding: 4px 12px !important;
+                    border-radius: 4px !important;
+                    background: rgba(5, 13, 30, 0.88) !important;
+                    border: 1px solid rgba(56, 189, 248, 0.3);
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 10px !important;
+                    font-weight: 600;
+                    letter-spacing: 0.8px;
+                    color: rgba(255, 255, 255, 0.88) !important;
+                }
+
+                .hint-group {
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                }
+
+                .hint-sep {
+                    width: 1px;
+                    height: 12px;
+                    background: rgba(255, 255, 255, 0.18);
+                }
+
+                .hud-key {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-width: 18px;
+                    height: 18px;
+                    padding: 0 4px;
+                    font-family: 'Chakra Petch', 'Kanit', sans-serif;
+                    font-size: 10px;
+                    font-weight: 700;
+                    color: #050d1a;
+                    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+                    border-radius: 3px;
+                    box-shadow: 0 2px 0 #075985, 0 0 8px rgba(34, 167, 255, 0.5);
+                }
+
+                /* ---------- CHẾ ĐỘ XEM THỬ TRÊN TRÌNH DUYỆT (LOCALHOST) ---------- */
+                body.is-browser-preview {
+                    margin: 0;
+                    min-height: 100vh;
+                    background:
+                        radial-gradient(circle at 50% 18%, rgba(30, 64, 124, 0.45) 0%, transparent 55%),
+                        linear-gradient(180deg, #0b1324 0%, #111827 50%, #070b14 100%);
+                }
+
+                .preview-toolbar {
+                    position: fixed;
+                    bottom: 24px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 99999;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    padding: 10px 14px;
+                    border-radius: 10px;
+                    background: rgba(7, 15, 32, 0.92);
+                    border: 1px solid rgba(56, 189, 248, 0.4);
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+                    font-family: 'Chakra Petch', 'Kanit', sans-serif;
+                }
+
+                .preview-toolbar button {
+                    cursor: pointer;
+                    padding: 7px 13px;
+                    border-radius: 6px;
+                    border: 1px solid rgba(56, 189, 248, 0.45);
+                    background: rgba(15, 32, 66, 0.9);
+                    color: #e0f2fe;
+                    font-family: inherit;
+                    font-size: 12px;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                    transition: all 0.15s ease;
+                }
+
+                .preview-toolbar button:hover {
+                    background: rgba(2, 132, 199, 0.85);
+                    color: #fff;
+                }
